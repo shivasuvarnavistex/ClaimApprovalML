@@ -1,0 +1,15 @@
+DONUM,ITMNR,DISPUTE_CODE,CODE_DESCRIPTION,APPLIED_BY,APPLIED_DATE
+CL2024002,000020,SS,Contract Price Missing Or Incorrect - Submitted contract price higher than determined contract price,SYSTEM,20240210
+CL2024002,000020,TA,Tolerance Adjustment - Submitted amount exceeds calculated amount by $400 within tolerance,SYSTEM,20240210
+CL2024002,000030,CC,Contract Referenced Has Expired - Agreement GPO-BSCI-2022-EXP expired before invoice date 20231215,SYSTEM,20240210
+CL2024002,000040,NN,Product Number Missing Or Invalid - DETMTRNR_XM could not be determined from provided product info,SYSTEM,20240210
+CL2024003,000010,A2,Line Item Too Old - Invoice date 20231005 exceeds claim filing window (claim filed 20240110 = 97 days),SYSTEM,20240305
+CL2024003,000020,BB,Contract Number Referenced Incorrect / Unable To Identify Contract - GPO-STRY-INV does not match any valid contract in manufacturer file,SYSTEM,20240305
+CL2024003,000020,KK,Product Not Covered On Contract - STRY-HIP-IMPL not on contract GPO-STRY-INV,SYSTEM,20240305
+CL2024003,000030,JJ,Customer Number Referenced ID Or Address Invalid - Partner2 cleansed address incomplete (PTRNR2CLNAME and PTRNR2CLADRL1 missing),SYSTEM,20240305
+CL2024003,000030,FF,Customer Not Covered On Contract / ID Does Not Exist in GPO Roster - ASC-US-CHI001 not found on AGR-STRY-23001 roster,SYSTEM,20240305
+CL2024005,000020,SS,Contract Price Missing Or Incorrect - Submitted contract price $1200 does not match determined price $1000,SYSTEM,20240401
+CL2024005,000020,TA,Tolerance Adjustment - Auto-adjusted amount applied; $50 within tolerance threshold,SYSTEM,20240401
+CL2024005,000030,UU,Unit Cost Missing Or Incorrect / Acquisition Price Reported Incorrect - Submitted distributor price $900 is higher than determined WAC $800,SYSTEM,20240401
+CL2024005,000030,JJ,Customer Number Referenced ID Or Address Invalid - Partner2 cleansing incomplete (PTRNR2CLEAN_XM = F); mandatory fields missing,SYSTEM,20240401
+CL2024005,000030,NR,No Rebate / Zero Dollar Rebate - After price correction acquisition price exceeds contract price; no chargeback payable,SYSTEM,20240401

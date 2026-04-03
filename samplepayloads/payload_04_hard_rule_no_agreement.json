@@ -1,0 +1,56 @@
+{
+  "_comment": "Scenario: Hard Rule HR04 — No agreement resolved. AGRMT field is null (not set). Expected: PREDICTED_ACTION_CODE=AC03, PREDICTION_CONFIDENCE_SCORE=1.0, PREDICTION_STATUS=Auto Applied, hard_rule_applied=HR04.",
+  "DONUM": "CLM-2026-004",
+  "header": {
+    "CHPTRNR_XM": "CONCORD-US",
+    "SUBBRANCH_XM": "CONCORD-US-SOUTH",
+    "DDATE": "2026-04-01",
+    "FRDAT": "2026-02-01",
+    "TODAT": "2026-03-31",
+    "SBAMT": 2200.00
+  },
+  "items": [
+    {
+      "ITMNR": "000010",
+      "CNTRB_XM": "A",
+      "ORIGN": "O",
+      "DETMTRNR_XM": "PROD-DIAG-033",
+      "OVRMTRNR_XM": null,
+      "PRDGRP1H_XM": "DIAGNOSTICS",
+      "QUANTITY_XM": 200,
+      "PRVUOM_XM": "KT",
+      "DETUOM_XM": "KT",
+      "OVRUOM_XM": null,
+      "PRVINVOICEDATE_XM": "2026-02-15",
+      "OVRINVOICEDATE_XM": null,
+      "INVOICEDATE_XM": "2026-02-15",
+      "PRVAGRMT_XM": "AGR-2025-CONCORD-999",
+      "DETAGRMT_XM": null,
+      "OVRAGRMT_XM": null,
+      "AGRMT": null,
+      "DETPRGRM_XM": null,
+      "PTRNR2NAME_XM": "City Clinic",
+      "PTRNR2CLNAME_XM": "City Clinic LLC",
+      "PTRNR2CLEAN_XM": "X",
+      "PTRNR2FINAL_XM": "CLINIC-CITY-011",
+      "PTRNR3CLEAN_XM": null,
+      "PTRNR3FINAL_XM": null,
+      "SBAMT": 2200.00,
+      "CLAMT": 2200.00,
+      "CALCVAR_XM": 1.00,
+      "ITMTL": 5.00,
+      "AAAMT": 0.00,
+      "SUBCONPRC_XM": 11.00,
+      "FINCTRPR_XM": null,
+      "DISTYPRC_XM": 18.00,
+      "FINWAC_XM": 18.00,
+      "FINCHBAMT_XM": 2200.00,
+      "AASTS": null,
+      "REFDC": null,
+      "REFIT": null
+    }
+  ],
+  "dispute_codes": [
+    { "ITMNR": "000010", "DISPUTE_CODE": "AA" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip show:*)",
+      "Bash(python generate_synthetic_data.py --claims 3000 --seed 42)",
+      "Bash(python -c \"import sys; print\\(sys.executable\\)\")",
+      "Bash(pip install:*)",
+      "Bash(wc -l \"/c/Users/shiva/Projects/project1.2/sample_data/\"*.csv)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe eda_step1_3.py)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe data_cleaning.py)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -c \"\nimport pandas as pd\ndf = pd.read_csv\\('C:/Users/shiva/Projects/project1.2/sample_data/claim_items_cleaned.csv', nrows=2, dtype=str\\)\nprint\\('CLEANED COLUMNS:', list\\(df.columns\\)\\)\ndc = pd.read_csv\\('C:/Users/shiva/Projects/project1.2/sample_data/item_dispute_codes_synthetic.csv', nrows=5, dtype=str\\)\nprint\\('DISPUTE COLS:', list\\(dc.columns\\)\\)\nhdr = pd.read_csv\\('C:/Users/shiva/Projects/project1.2/sample_data/claim_headers_synthetic.csv', nrows=2, dtype=str\\)\nprint\\('HEADER COLS:', list\\(hdr.columns\\)\\)\n\")",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -c \"\nimport pandas as pd\ndc = pd.read_csv\\('C:/Users/shiva/Projects/project1.2/sample_data/item_dispute_codes_synthetic.csv', dtype=str\\)\nprint\\('Unique codes:', sorted\\(dc['DISPUTE_CODE'].dropna\\(\\).unique\\(\\)\\)\\)\nprint\\('Total rows:', len\\(dc\\)\\)\n\")",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe feature_engineering.py 2>&1)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -c \"\nimport pandas as pd\ndf = pd.read_csv\\('C:/Users/shiva/Projects/project1.2/sample_data/claim_items_features.csv', nrows=2\\)\nprint\\('Columns:', list\\(df.columns\\)\\)\nprint\\(\\)\nprint\\('Shape check:',df.shape\\)\n\")",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe train_val_test_split.py 2>&1)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -c \"import imbalanced_learn; print\\(''ok''\\)\")",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -c \"from imblearn.over_sampling import SMOTE; print\\(''imblearn ok''\\)\")",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -m pip install imbalanced-learn)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe class_imbalance.py 2>&1)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -c \"\nimport xgboost; print\\('xgboost', xgboost.__version__\\)\nimport lightgbm; print\\('lightgbm', lightgbm.__version__\\)\nimport sklearn; print\\('sklearn', sklearn.__version__\\)\nimport optuna; print\\('optuna', optuna.__version__\\)\nimport shap; print\\('shap', shap.__version__\\)\n\" 2>&1)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -m pip install xgboost lightgbm optuna shap scikit-learn)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe train_model.py 2>&1)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe evaluate.py 2>&1)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe business_rules.py 2>&1)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -c \"import fastapi, uvicorn; print\\('ok'\\)\" 2>&1)",
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe test_api.py --offline 2>&1)"
+    ]
+  }
+}

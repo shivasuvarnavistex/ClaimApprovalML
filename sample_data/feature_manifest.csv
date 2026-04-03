@@ -1,0 +1,82 @@
+feature,group,type,description
+agreement_determined,agreement,bool,System resolved agreement ID
+agreement_provided_matches_det,agreement,bool,Distributor's agreement matches system-resolved
+agreement_was_overridden,agreement,bool,Agreement needed manual correction
+final_agreement_set,agreement,bool,Final agreement exists for calculation
+product_determined,product,bool,System identified the product
+product_was_overridden,product,bool,Product needed manual correction
+product_group1,product,category,Product hierarchy group 1
+partner2_cleansing_complete,partner,bool,Sold-to end customer fully cleansed
+partner2_resolved,partner,bool,Sold-to mapped to customer master
+partner3_cleansing_complete,partner,bool,Ship-to end customer fully cleansed
+partner3_resolved,partner,bool,Ship-to mapped to customer master
+partner_name_similarity,partner,numeric,Jaro-Winkler similarity of provided vs cleansed name
+uom_determined,uom,bool,System resolved unit of measure
+uom_provided_matches_det,uom,bool,Distributor UOM matches system UOM
+uom_was_overridden,uom,bool,UOM needed manual correction
+calc_variance,pricing,numeric,Absolute variance between submitted and calculated amount
+variance_within_tolerance,pricing,bool,Variance within allowed tolerance (ITMTL)
+variance_pct,pricing,numeric,Variance as fraction of calculated amount
+auto_adjustment_applied,pricing,bool,System applied an auto-adjustment
+submitted_contract_price_matches,pricing,bool,Submitted price matches determined contract price
+submitted_wac_matches,pricing,bool,Submitted WAC matches determined WAC
+accepted_amount_status,pricing,bool,A=1 accepted / R=0 rejected item status
+final_claim_amount,pricing,numeric,Final payable amount (0 = denied)
+is_sale,pricing,bool,CNTRB_XM = A (sale vs return)
+days_invoice_to_claim,date,numeric,Days from invoice date to claim submission
+within_claim_window,date,bool,Claim filed within 365-day window
+invoice_date_provided,date,bool,Distributor provided an invoice date
+invoice_date_overridden,date,bool,Invoice date was manually corrected
+is_resubmission,date,bool,ORIGN = R (re-submitted item)
+claim_period_days,date,numeric,Length of claim period (TODAT - FRDAT)
+dispute_code_count,dispute,numeric,Total number of dispute codes on item
+has_contract_dispute,dispute,bool,Any of: AA BB CC DD
+has_product_dispute,dispute,bool,Any of: KK LL MM NN
+has_customer_dispute,dispute,bool,Any of: FF GG HH II JJ
+has_distributor_dispute,dispute,bool,Any of: OO PP QQ XD
+has_price_dispute,dispute,bool,Any of: SS UU XP ID NR
+has_uom_dispute,dispute,bool,Any of: RR A3 A5
+has_date_dispute,dispute,bool,Any of: EE A2 DD
+has_duplicate_flag,dispute,bool,YY present
+has_tolerance_adjustment,dispute,bool,TA present
+dispute_code_denial_rate,dispute,numeric,Mean historical denial rate for codes on item
+dc_A2,dispute_onehot,bool,Dispute code A2 present
+dc_A3,dispute_onehot,bool,Dispute code A3 present
+dc_A5,dispute_onehot,bool,Dispute code A5 present
+dc_AA,dispute_onehot,bool,Dispute code AA present
+dc_BB,dispute_onehot,bool,Dispute code BB present
+dc_CC,dispute_onehot,bool,Dispute code CC present
+dc_CT,dispute_onehot,bool,Dispute code CT present
+dc_DD,dispute_onehot,bool,Dispute code DD present
+dc_EE,dispute_onehot,bool,Dispute code EE present
+dc_FF,dispute_onehot,bool,Dispute code FF present
+dc_GG,dispute_onehot,bool,Dispute code GG present
+dc_HH,dispute_onehot,bool,Dispute code HH present
+dc_ID,dispute_onehot,bool,Dispute code ID present
+dc_II,dispute_onehot,bool,Dispute code II present
+dc_JJ,dispute_onehot,bool,Dispute code JJ present
+dc_KK,dispute_onehot,bool,Dispute code KK present
+dc_LL,dispute_onehot,bool,Dispute code LL present
+dc_MM,dispute_onehot,bool,Dispute code MM present
+dc_NN,dispute_onehot,bool,Dispute code NN present
+dc_NR,dispute_onehot,bool,Dispute code NR present
+dc_OO,dispute_onehot,bool,Dispute code OO present
+dc_PB,dispute_onehot,bool,Dispute code PB present
+dc_PP,dispute_onehot,bool,Dispute code PP present
+dc_QP,dispute_onehot,bool,Dispute code QP present
+dc_QQ,dispute_onehot,bool,Dispute code QQ present
+dc_RI,dispute_onehot,bool,Dispute code RI present
+dc_RR,dispute_onehot,bool,Dispute code RR present
+dc_SS,dispute_onehot,bool,Dispute code SS present
+dc_TA,dispute_onehot,bool,Dispute code TA present
+dc_UU,dispute_onehot,bool,Dispute code UU present
+dc_VV,dispute_onehot,bool,Dispute code VV present
+dc_WW,dispute_onehot,bool,Dispute code WW present
+dc_XD,dispute_onehot,bool,Dispute code XD present
+dc_XP,dispute_onehot,bool,Dispute code XP present
+dc_YY,dispute_onehot,bool,Dispute code YY present
+distributor_approval_rate,distributor,numeric,Historical item-level approval rate for distributor
+distributor_avg_variance_pct,distributor,numeric,Distributor average variance pct historically
+distributor_dispute_diversity,distributor,numeric,Number of distinct dispute codes used by distributor
+distributor_resubmission_rate,distributor,numeric,Fraction of distributor items that are re-submissions
+days_since_last_claim,distributor,numeric,Days since distributor last submitted a claim

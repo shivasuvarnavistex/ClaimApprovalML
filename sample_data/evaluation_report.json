@@ -1,0 +1,31 @@
+{
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "macro_auc": 1.0,
+  "per_class_auc": {
+    "AC01": 1.0,
+    "AC02": 1.0,
+    "AC03": 1.0,
+    "AC04": 1.0,
+    "AC05": 1.0,
+    "AC06": 1.0,
+    "AC07": 1.0,
+    "AC08": 1.0
+  },
+  "auto_apply_rate": 0.9139,
+  "escalation_rate": 0.0861,
+  "accuracy_at_095": 1.0,
+  "overall_accuracy": 1.0,
+  "ece": 0.018822,
+  "n_test": 2056,
+  "n_auto_applied": 1879,
+  "n_escalated": 177,
+  "total_test_amount": 4700433.77,
+  "auto_correct_amount": 4700433.77,
+  "auto_incorrect_amount": 0.0,
+  "over_pay_risk_amount": 0.0,
+  "under_pay_risk_amount": 0.0,
+  "auto_incorrect_items": 0,
+  "wrong_pay_auto_items": 0,
+  "wrong_deny_auto_items": 0
+}

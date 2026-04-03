@@ -1,0 +1,12 @@
+{
+  "product_group1": {
+    "CARD": 0,
+    "CATH": 1,
+    "DIAG": 2,
+    "INFP": 3,
+    "NEUR": 4,
+    "ORTH": 5,
+    "ROBT": 6,
+    "SURG": 7
+  }
+}
