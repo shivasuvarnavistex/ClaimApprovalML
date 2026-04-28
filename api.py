@@ -287,6 +287,74 @@ class ScoreResponse(BaseModel):
     model_version:        str
     scored_at:            str
 
+# --- Item-centric single-item endpoint schemas ---
+
+class DisputeCodesBlock(BaseModel):
+    codes: list[str] = Field(default_factory=list)
+
+class ItemScoreRequest(BaseModel):
+    DONUM:              str
+    # Item fields
+    ITMNR:              str
+    CNTRB_XM:           Optional[str]   = None
+    ORIGN:              Optional[str]   = None
+    DETMTRNR_XM:        Optional[str]   = None
+    OVRMTRNR_XM:        Optional[str]   = None
+    PRDGRP1H_XM:        Optional[str]   = None
+    QUANTITY_XM:        Optional[float] = None
+    PRVUOM_XM:          Optional[str]   = None
+    DETUOM_XM:          Optional[str]   = None
+    OVRUOM_XM:          Optional[str]   = None
+    PRVINVOICEDATE_XM:  Optional[str]   = None
+    OVRINVOICEDATE_XM:  Optional[str]   = None
+    INVOICEDATE_XM:     Optional[str]   = None
+    PRVAGRMT_XM:        Optional[str]   = None
+    DETAGRMT_XM:        Optional[str]   = None
+    OVRAGRMT_XM:        Optional[str]   = None
+    AGRMT:              Optional[str]   = None
+    DETPRGRM_XM:        Optional[str]   = None
+    PTRNR2NAME_XM:      Optional[str]   = None
+    PTRNR2CLNAME_XM:    Optional[str]   = None
+    PTRNR2CLEAN_XM:     Optional[str]   = None
+    PTRNR2FINAL_XM:     Optional[str]   = None
+    PTRNR3CLEAN_XM:     Optional[str]   = None
+    PTRNR3FINAL_XM:     Optional[str]   = None
+    SBAMT:              Optional[float] = None
+    CLAMT:              Optional[float] = None
+    CALCVAR_XM:         Optional[float] = None
+    ITMTL:              Optional[float] = None
+    AAAMT:              Optional[float] = None
+    SUBCONPRC_XM:       Optional[float] = None
+    FINCTRPR_XM:        Optional[float] = None
+    DISTYPRC_XM:        Optional[float] = None
+    FINWAC_XM:          Optional[float] = None
+    FINCHBAMT_XM:       Optional[float] = None
+    AASTS:              Optional[str]   = None
+    REFDC:              Optional[str]   = None
+    REFIT:              Optional[str]   = None
+    # Header fields (hdr_ prefix to avoid collision with item SBAMT)
+    hdr_CHPTRNR_XM:     Optional[str]   = None
+    hdr_SUBBRANCH_XM:   Optional[str]   = None
+    hdr_DDATE:          Optional[str]   = None
+    hdr_FRDAT:          Optional[str]   = None
+    hdr_TODAT:          Optional[str]   = None
+    hdr_SBAMT:          Optional[float] = None
+    # Dispute codes embedded in the item
+    dispute_codes:      DisputeCodesBlock = Field(default_factory=DisputeCodesBlock)
+
+class ItemScoreResponse(BaseModel):
+    DONUM:                       str
+    ITMNR:                       str
+    PREDICTED_ACTION_CODE:       str
+    PREDICTION_CONFIDENCE_SCORE: float
+    PREDICTION_EXPLANATION:      str
+    PREDICTION_STATUS:           str
+    decision_source:             str
+    hard_rule_applied:           Optional[str] = None
+    override_reason:             Optional[str] = None
+    model_version:               str
+    scored_at:                   str
+
 # ---------------------------------------------------------------------------
 # Feature engineering (inline, from raw claim fields)
 # ---------------------------------------------------------------------------
@@ -679,6 +747,130 @@ async def score_claim(request: ScoreRequest):
         items_auto_applied=n_auto,
         items_escalated=len(predictions) - n_auto,
         item_predictions=predictions,
+        model_version=MODEL_VERSION,
+        scored_at=ts,
+    )
+
+
+@app.post("/api/v1/items/score", response_model=ItemScoreResponse)
+async def score_item(request: ItemScoreRequest):
+    ts = datetime.now(timezone.utc).isoformat()
+
+    header = ClaimHeader(
+        CHPTRNR_XM=request.hdr_CHPTRNR_XM,
+        SUBBRANCH_XM=request.hdr_SUBBRANCH_XM,
+        DDATE=request.hdr_DDATE,
+        FRDAT=request.hdr_FRDAT,
+        TODAT=request.hdr_TODAT,
+        SBAMT=request.hdr_SBAMT,
+    )
+
+    item = ClaimItem(
+        ITMNR=request.ITMNR,
+        CNTRB_XM=request.CNTRB_XM,
+        ORIGN=request.ORIGN,
+        DETMTRNR_XM=request.DETMTRNR_XM,
+        OVRMTRNR_XM=request.OVRMTRNR_XM,
+        PRDGRP1H_XM=request.PRDGRP1H_XM,
+        QUANTITY_XM=request.QUANTITY_XM,
+        PRVUOM_XM=request.PRVUOM_XM,
+        DETUOM_XM=request.DETUOM_XM,
+        OVRUOM_XM=request.OVRUOM_XM,
+        PRVINVOICEDATE_XM=request.PRVINVOICEDATE_XM,
+        OVRINVOICEDATE_XM=request.OVRINVOICEDATE_XM,
+        INVOICEDATE_XM=request.INVOICEDATE_XM,
+        PRVAGRMT_XM=request.PRVAGRMT_XM,
+        DETAGRMT_XM=request.DETAGRMT_XM,
+        OVRAGRMT_XM=request.OVRAGRMT_XM,
+        AGRMT=request.AGRMT,
+        DETPRGRM_XM=request.DETPRGRM_XM,
+        PTRNR2NAME_XM=request.PTRNR2NAME_XM,
+        PTRNR2CLNAME_XM=request.PTRNR2CLNAME_XM,
+        PTRNR2CLEAN_XM=request.PTRNR2CLEAN_XM,
+        PTRNR2FINAL_XM=request.PTRNR2FINAL_XM,
+        PTRNR3CLEAN_XM=request.PTRNR3CLEAN_XM,
+        PTRNR3FINAL_XM=request.PTRNR3FINAL_XM,
+        SBAMT=request.SBAMT,
+        CLAMT=request.CLAMT,
+        CALCVAR_XM=request.CALCVAR_XM,
+        ITMTL=request.ITMTL,
+        AAAMT=request.AAAMT,
+        SUBCONPRC_XM=request.SUBCONPRC_XM,
+        FINCTRPR_XM=request.FINCTRPR_XM,
+        DISTYPRC_XM=request.DISTYPRC_XM,
+        FINWAC_XM=request.FINWAC_XM,
+        FINCHBAMT_XM=request.FINCHBAMT_XM,
+        AASTS=request.AASTS,
+        REFDC=request.REFDC,
+        REFIT=request.REFIT,
+    )
+
+    dist_id = str(header.CHPTRNR_XM or "").strip()
+    dist_row = {}
+    if not registry.dist_history.empty and dist_id:
+        matches = registry.dist_history[registry.dist_history["CHPTRNR_XM"] == dist_id]
+        if not matches.empty:
+            dist_row = matches.iloc[0].to_dict()
+
+    codes = [c.strip().upper() for c in request.dispute_codes.codes]
+    feat_row = build_feature_row(item, header, codes, dist_row)
+    days_to_claim = feat_row.get("days_invoice_to_claim", np.nan)
+
+    hr = check_hard_rules(item, codes, days_to_claim)
+    if hr:
+        rid, ac, expl = hr
+        log.info("Scored item %s/%s: hard rule %s → %s", request.DONUM, item.ITMNR, rid, ac)
+        return ItemScoreResponse(
+            DONUM=request.DONUM,
+            ITMNR=item.ITMNR,
+            PREDICTED_ACTION_CODE=ac,
+            PREDICTION_CONFIDENCE_SCORE=1.0,
+            PREDICTION_EXPLANATION=expl,
+            PREDICTION_STATUS="Auto Applied",
+            decision_source="hard_rule",
+            hard_rule_applied=rid,
+            override_reason=None,
+            model_version=MODEL_VERSION,
+            scored_at=ts,
+        )
+
+    X         = features_to_matrix([feat_row])
+    probs     = registry.calibrator.predict_proba(X)
+    prob_row  = probs[0]
+    pred_cls  = int(np.argmax(prob_row))
+    conf      = float(prob_row.max())
+    label     = registry.label_encoder.inverse_transform([pred_cls])[0]
+
+    status = "Auto Applied" if conf >= CONFIDENCE_THRESHOLD else "Escalated for Manual Review"
+
+    override = None
+    if status == "Auto Applied":
+        override = check_overrides(item, header, dist_row, label)
+        if override:
+            status = "Escalated for Manual Review"
+
+    prob_parts = ", ".join(
+        f"{c}:{p:.3f}" for c, p in zip(ACTION_CODES, prob_row) if p > 0.01
+    )
+    direction = "approved" if label in APPROVAL_CODES else "denied"
+    expl = (f"ML model predicts {label} ({direction}); "
+            f"confidence {conf:.4f}. Top probabilities: [{prob_parts}]")
+    if override:
+        expl += f" | Override: {override}"
+
+    log.info("Scored item %s/%s: %s conf=%.4f status=%s",
+             request.DONUM, item.ITMNR, label, conf, status)
+
+    return ItemScoreResponse(
+        DONUM=request.DONUM,
+        ITMNR=item.ITMNR,
+        PREDICTED_ACTION_CODE=label,
+        PREDICTION_CONFIDENCE_SCORE=round(conf, 6),
+        PREDICTION_EXPLANATION=expl,
+        PREDICTION_STATUS=status,
+        decision_source="ml_model",
+        hard_rule_applied=None,
+        override_reason=override,
         model_version=MODEL_VERSION,
         scored_at=ts,
     )

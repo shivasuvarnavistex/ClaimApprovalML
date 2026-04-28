@@ -23,7 +23,8 @@
       "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe evaluate.py 2>&1)",
       "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe business_rules.py 2>&1)",
       "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe -c \"import fastapi, uvicorn; print\\('ok'\\)\" 2>&1)",
-      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe test_api.py --offline 2>&1)"
+      "Bash(/c/Users/shiva/AppData/Local/Programs/Python/Python313/python.exe test_api.py --offline 2>&1)",
+      "Bash(python *)"
     ]
   }
 }
